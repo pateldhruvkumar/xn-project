@@ -1,0 +1,41 @@
+// DAX measures for the Steeves and Associates Power BI report.
+// Add each one with Modeling > New measure while the Timesheet table is selected.
+// The NLP visuals need no measures: they use the columns of the NLP tables directly.
+
+// KPI 1. Every time-entry row is one project record (projects_total in xn.py).
+Project Records = COUNTROWS ( Timesheet )
+
+// KPI 2. Unique project names.
+Distinct Projects = DISTINCTCOUNT ( Timesheet[Project Name] )
+
+Billable Hours = SUM ( Timesheet[Billable Hours] )
+
+// Revenue is Amount Billed.
+Revenue = SUM ( Timesheet[Amount Billed] )
+
+Extended Price = SUM ( Timesheet[Extended Price] )
+
+// xn.py section 5.6: for each client and fiscal year with an extended price above 0,
+// (Extended Price - Amount Billed) / Extended Price; then the plain average of those values.
+// Format as Percentage.
+Avg Difference % =
+AVERAGEX (
+    FILTER (
+        ADDCOLUMNS (
+            SUMMARIZE ( Timesheet, Timesheet[Client_Name], Timesheet[Fiscal_Year] ),
+            "@ext", [Extended Price],
+            "@rev", [Revenue]
+        ),
+        [@ext] > 0
+    ),
+    DIVIDE ( [@ext] - [@rev], [@ext] )
+)
+
+// Share of all revenue earned from the 20 highest-revenue clients. Format as Percentage.
+Top 20 Share =
+VAR Top20 = TOPN ( 20, ALL ( Timesheet[Client_Name] ), [Revenue] )
+RETURN
+    DIVIDE (
+        CALCULATE ( [Revenue], Top20 ),
+        CALCULATE ( [Revenue], ALL ( Timesheet[Client_Name] ) )
+    )

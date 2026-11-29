@@ -121,6 +121,10 @@ Rscript nlp.R
 python openrouter_invoice_descriptions.py
 ```
 
+6. **Build the Power BI report**
+
+See [powerbi/README.md](powerbi/README.md): an NLP export script, Power Query code, DAX measures and a visual-by-visual build guide.
+
 ### File path configuration
 
 - Scripts (`xn.py`, `xnEdaInR.R`, `nlp.py`) currently reference the absolute path `D:/Projects/xn-project/dataset/FY19_to_FY25_Final.xlsx`.

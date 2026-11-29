@@ -1,0 +1,11 @@
+metric,key,slide_value,slide_text,slide
+Raw vocabulary (unique tokens),raw_vocab,8764,"8,764",19
+Raw words,raw_words,224875,"224,875",19
+Raw hapax (words used once),raw_hapax,3337,"3,337",19
+Vocabulary after preprocessing,clean_vocab,7013,"7,013",20
+Words after preprocessing,clean_words,174053,"174,053",20
+Hapax after preprocessing,clean_hapax,2571,"2,571",20
+Elbow k,elbow_k,7,7,22
+Distortion at the elbow,elbow_distortion,18543.128,"18,543.128",22
+Average silhouette,silhouette_avg,,near 0 (about 0.015 on the chart),22
+LDA topics,lda_topics,7,7,23
